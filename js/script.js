@@ -391,8 +391,8 @@ function initTypingEffect() {
   const words = [
     "Administrateur Réseaux & Systèmes Informatiques Junior",
     "Ingénieur Cloud & Virtualisation",
-    "Passionné par l'Automatisation, l'IaC et DevOps",
-    ""
+    "Support IT & HelpDesk N1 / N2",
+    "Passionné par l'IaC, DevOps & l'Automatisation"
   ];
 
   let wordIndex = 0;
@@ -493,6 +493,23 @@ const projectDetails = {
                 <li><strong>Onboarding :</strong> Création d'une expérience utilisateur (UX) fluide lors du premier lancement de l'application.</li>
                 <li><strong>Sécurité :</strong> Mise en place d'un système d'authentification robuste avec chiffrement des données de connexion.</li>
                 <li><strong>Interface :</strong> Navigation intuitive, interaction dynamique des composants, et adaptation responsive de l'UI (User Interface).</li>
+            </ul>
+        `,
+  },
+  aws_devops: {
+    title: "Déploiement Cloud Automatisé & CI/CD",
+    tech: "AWS & DevOps (IaC)",
+    techClass: "project-border-blue project-bg-blue",
+    titleClass: "blue",
+    desc: "Automatisation complète du déploiement d'une infrastructure Cloud AWS sécurisée par chaîne CI/CD.",
+    content: `
+            <p>Projet d'ingénierie DevOps visant à reproduire un workflow d'entreprise complet : du code source à une infrastructure fonctionnelle et sécurisée en production.</p>
+            <ul>
+                <li><strong>Infrastructure as Code (IaC) :</strong> Provisionnement automatisé de l'infrastructure Cloud AWS (VPC, sous-réseaux, passerelles, EC2) avec <strong>Terraform</strong>.</li>
+                <li><strong>Audit & Sécurité Préventive :</strong> Analyse statique de conformité et détection automatisée des failles de sécurité dans le code IaC grâce à <strong>Checkov</strong>.</li>
+                <li><strong>Gestion de Configuration :</strong> Configuration et durcissement automatisés des serveurs distants via des playbooks <strong>Ansible</strong>.</li>
+                <li><strong>Déploiement Web :</strong> Installation et mise en service sans intervention manuelle d'un serveur Web Apache sur EC2.</li>
+                <li><strong>Assurance Qualité & Pipeline CI/CD :</strong> Tests automatiques post-déploiement et génération de rapports consolidés dans <strong>GitHub Actions</strong>.</li>
             </ul>
         `,
   },
