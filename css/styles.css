@@ -503,10 +503,10 @@ h1, h2, h3, h4 {
 
 .skill-card:nth-child(1):hover { box-shadow: 0 10px 30px -10px var(--neon-blue); border-color: var(--neon-blue-dim); }
 .skill-card:nth-child(2):hover { box-shadow: 0 10px 30px -10px var(--neon-pink); border-color: var(--neon-pink-dim); }
-.skill-card:nth-child(3):hover { box-shadow: 0 10px 30px -10px var(--neon-purple); border-color: rgba(157, 0, 255, 0.2); }
-.skill-card:nth-child(4):hover { box-shadow: 0 10px 30px -10px var(--neon-green); border-color: rgba(0, 255, 136, 0.2); }
-.skill-card:nth-child(5):hover { box-shadow: 0 10px 30px -10px var(--neon-blue); border-color: var(--neon-blue-dim); }
-.skill-card:nth-child(6):hover { box-shadow: 0 10px 30px -10px var(--neon-green); border-color: rgba(0, 255, 136, 0.2); }
+.skill-card:nth-child(3):hover { box-shadow: 0 10px 30px -10px var(--neon-purple); border-color: rgba(124, 58, 237, 0.3); }
+.skill-card:nth-child(4):hover { box-shadow: 0 10px 30px -10px var(--neon-green); border-color: var(--neon-green-dim); }
+.skill-card:nth-child(5):hover { box-shadow: 0 10px 30px -10px var(--neon-pink); border-color: var(--neon-pink-dim); }
+.skill-card:nth-child(6):hover { box-shadow: 0 10px 30px -10px var(--neon-blue); border-color: var(--neon-blue-dim); }
 
 .skill-icon {
     margin-bottom: 1.5rem;
@@ -1025,10 +1025,17 @@ footer {
 .project-card-padded { padding: 2rem; }
 .project-date-block { display: block; margin-bottom: 1rem; }
 
-.project-bg-pink { color: var(--neon-pink); background: rgba(255,0,234,0.1); border-color: var(--neon-pink); }
-.project-bg-purple { color: var(--neon-purple); background: rgba(157,0,255,0.1); border-color: var(--neon-purple); }
-.project-bg-green { color: var(--neon-green); background: rgba(0,255,136,0.1); border-color: var(--neon-green); }
+.project-border-blue { border-color: var(--neon-blue); }
+.project-border-pink { border-color: var(--neon-pink); }
+.project-border-purple { border-color: var(--neon-purple); }
+.project-border-green { border-color: var(--neon-green); }
+
+.project-bg-pink { color: var(--neon-pink); background: rgba(168, 85, 247, 0.12); border-color: var(--neon-pink); }
+.project-bg-purple { color: var(--neon-purple); background: rgba(124, 58, 237, 0.12); border-color: var(--neon-purple); }
+.project-bg-green { color: var(--neon-green); background: rgba(16, 185, 129, 0.12); border-color: var(--neon-green); }
 .project-bg-blue { color: var(--neon-blue); }
+
+.hidden { display: none !important; }
 
 .project-title { margin-bottom: 0.5rem; }
 .project-title.blue { color: var(--neon-blue); }

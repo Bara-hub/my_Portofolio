@@ -1,0 +1,23 @@
+Description
+Projet DevOps d'automatisation complète du déploiement d'une infrastructure Cloud AWS.
+
+Ce projet met en œuvre une chaîne CI/CD permettant de :
+
+☁️ Provisionner automatiquement une infrastructure AWS avec Terraform
+🔒 Sécuriser le code Infrastructure as Code avec Checkov
+⚙️ Configurer automatiquement les serveurs avec Ansible
+🌐 Déployer un serveur Web Apache sur une instance EC2
+🧪 Effectuer des tests automatiques après le déploiement
+📊 Générer un rapport consolidé dans GitHub Actions
+L'objectif est de reproduire un workflow DevOps professionnel allant du code source jusqu'à une infrastructure fonctionnelle en production, tout en appliquant les bonnes pratiques d'automatisation, de sécurité et de déploiement continu.
+
+🎯 Objectifs du projet
+Ce projet a été réalisé afin de démontrer la mise en œuvre d'une chaîne DevOps complète permettant de :
+
+Automatiser le déploiement d'une infrastructure Cloud AWS
+Mettre en œuvre les principes d'Infrastructure as Code (IaC)
+Détecter les vulnérabilités avant le déploiement grâce à Checkov
+Configurer automatiquement les serveurs avec Ansible
+Déployer une application Web sans intervention manuelle
+Vérifier automatiquement le bon fonctionnement du serveur
+Générer un rapport d'exécution du pipeline CI/CD

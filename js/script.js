@@ -115,6 +115,13 @@ if (contactForm) {
       return;
     }
 
+    // Vérification de disponibilité du SDK EmailJS
+    if (typeof emailjs === "undefined") {
+      statusEl.textContent = "❌ Service d'envoi indisponible. Contactez-moi directement par email.";
+      statusEl.style.color = "#ff00ea";
+      return;
+    }
+
     // Disable button during send
     btn.innerHTML = "Envoi des paquets... 📡";
     btn.style.opacity = "0.7";
@@ -389,10 +396,10 @@ function initTypingEffect() {
   if (!textEl) return;
 
   const words = [
-    "Administrateur Réseaux & Systèmes Informatiques Junior",
-    "Ingénieur Cloud & Virtualisation",
-    "Support IT & HelpDesk N1 / N2",
-    "Passionné par l'IaC, DevOps & l'Automatisation"
+    "Administrateur Réseaux et Systèmes Informatiques Junior",
+    "Jeune Diplômé — Master RESI (NetDevOps)",
+    "Certifié CCNA | Virtualisation & Cloud",
+    "Support IT & HelpDesk N1 / N2"
   ];
 
   let wordIndex = 0;
