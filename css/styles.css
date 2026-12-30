@@ -11,7 +11,6 @@
     --surface-section: linear-gradient(180deg, rgba(7, 9, 15, 0.3), rgba(4, 5, 8, 0.6));
     --surface-terminal-bar: #1a1e2d;
     --surface-input: rgba(0, 0, 0, 0.28);
-    --surface-cli: rgba(5, 8, 16, 0.92);
     --surface-subtle: rgba(255, 255, 255, 0.05);
     --surface-subtle-hover: rgba(255, 255, 255, 0.1);
     --modal-backdrop: rgba(4, 5, 8, 0.85);
@@ -61,7 +60,6 @@ html[data-theme="light"] {
     --surface-section: linear-gradient(180deg, rgba(226, 232, 240, 0.35), rgba(241, 245, 249, 0.7));
     --surface-terminal-bar: #e2e8f0;
     --surface-input: rgba(255, 255, 255, 0.95);
-    --surface-cli: #0f172a;
     --surface-subtle: rgba(15, 23, 42, 0.05);
     --surface-subtle-hover: rgba(15, 23, 42, 0.1);
     --modal-backdrop: rgba(15, 23, 42, 0.65);
@@ -360,21 +358,6 @@ h1, h2, h3, h4 {
     transform: translateY(-2px);
 }
 
-.btn-cli {
-    background-color: transparent;
-    color: var(--neon-green);
-    border: 1px solid var(--neon-green);
-    box-shadow: 0 0 15px var(--neon-green-dim), inset 0 0 15px var(--neon-green-dim);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-}
-
-.btn-cli:hover,
-.btn-cli[aria-expanded="true"] {
-    background-color: var(--neon-green-dim);
-    transform: translateY(-2px);
-}
-
 .btn-icon {
     width: 18px;
     height: 18px;
@@ -533,7 +516,7 @@ html[data-theme="light"] .icon-moon { display: block; }
 }
 
 /* ==========================================================================
-   Hero Section & Terminal Interactif
+   Hero Section
    ========================================================================== */
 .hero {
     padding-top: calc(var(--nav-height) + 1rem);
@@ -664,110 +647,6 @@ html[data-theme="light"] .icon-moon { display: block; }
     height: 14px;
     color: var(--neon-green);
     flex-shrink: 0;
-}
-
-/* Interactive CLI Panel */
-.cli-panel {
-    margin-top: 1.75rem;
-    background: var(--surface-cli);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    font-family: var(--font-mono);
-    color: #e2e8f0;
-    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
-}
-
-.cli-quick-cmds {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.cli-hint {
-    font-size: 0.75rem;
-    color: #94a3b8;
-    margin-right: 0.25rem;
-}
-
-.cli-chip {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 6px;
-    padding: 0.2rem 0.55rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.cli-chip:hover {
-    background: rgba(16, 185, 129, 0.25);
-    transform: translateY(-1px);
-}
-
-.cli-output {
-    max-height: 220px;
-    overflow-y: auto;
-    font-size: 0.84rem;
-    line-height: 1.6;
-    margin-bottom: 0.75rem;
-    padding-right: 0.25rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-
-.cli-entry {
-    margin-bottom: 0.65rem;
-}
-
-.cli-entry-cmd {
-    color: #38bdf8;
-    font-weight: 600;
-}
-
-.cli-entry-res {
-    color: #cbd5e1;
-    padding-left: 0.75rem;
-}
-
-.cli-entry-err {
-    color: #fb7185;
-    padding-left: 0.75rem;
-}
-
-.cli-input-row {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 0.65rem;
-}
-
-.cli-prompt {
-    color: #34d399;
-    font-size: 0.83rem;
-    white-space: nowrap;
-}
-
-.cli-input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    color: #f8fafc;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    outline: none;
-}
-
-.cli-input::placeholder {
-    color: #64748b;
 }
 
 /* ==========================================================================
@@ -1686,7 +1565,6 @@ footer {
     .terminal-body { padding: 1.25rem; }
     .contact-wrapper { padding: 1.5rem 1.1rem; gap: 2rem; }
     .form-row { flex-direction: column; }
-    .cli-input-row { flex-direction: column; align-items: stretch; gap: 0.35rem; }
     .toast-container { left: 16px; right: 16px; bottom: 84px; }
     .toast { max-width: none; }
     .footer-content { flex-direction: column; text-align: center; }

@@ -39,8 +39,7 @@ Ce portfolio est un site statique moderne (sans framework lourd), conçu avec un
 
 - **Navigation sticky intelligente** : mise en surbrillance automatique de la section active via `IntersectionObserver`, défilement fluide et **barre de progression de lecture** en haut de page.
 - **Mode Sombre / Clair** : bascule de thème avec mémorisation `localStorage` et adaptation dynamique des couleurs du fond `<canvas>`.
-- **Bilingue FR / EN dynamique** : traduction complète à la volée (navigation, textes, projets, modales, terminal interactif, messages de formulaire et `<title>`) avec mémorisation `localStorage`.
-- **Terminal interactif intégré (`bara-shell`)** : commandes `help`, `whoami`, `skills`, `projects`, `open <projet>`, `certs`, `education`, `cv`, `contact`, `theme`, `lang`, `ls`, `pwd`, `date`, `uname`, `clear`, avec historique (`↑`/`↓`), autocomplétion (`Tab`) et raccourcis cliquables.
+- **Bilingue FR / EN dynamique** : traduction complète à la volée (navigation, textes, projets, modales, messages de formulaire et `<title>`) avec mémorisation `localStorage`.
 - **Filtres interactifs de projets** : filtrage dynamique par domaine (*Tous*, *Virtualisation*, *Cloud & DevOps*, *Stockage*, *Développement*) avec compteurs et annonces `aria-live`.
 - **Menu mobile animé** : tiroir latéral responsive avec fermeture au clic ou à la touche `Échap` (`aria-expanded`).
 - **Effet machine à écrire (*typing effect*)** multilingue dans la section d'accueil.
@@ -158,7 +157,7 @@ Le dépôt utilise un **workflow unique** ([`.github/workflows/static.yml`](./.g
 ### Mesures en place
 - **Content Security Policy (CSP)** stricte (`default-src 'self'`, `script-src 'self' https://cdn.jsdelivr.net`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`).
 - **Subresource Integrity (SRI)** : hash SHA-384 (`integrity` + `crossorigin="anonymous"`) sur le SDK CDN EmailJS.
-- **Prévention XSS structurelle** : zéro `innerHTML` sur les modales et le terminal interactif (rendu exclusif via `document.createElement` / `textContent`), zéro `eval`/`document.write`.
+- **Prévention XSS structurelle** : zéro `innerHTML` sur les modales (rendu exclusif via `document.createElement` / `textContent`), zéro `eval`/`document.write`.
 - **Anti-spam formulaire** : honeypot invisible, `maxlength`, cooldown `60 s` et validation d'email stricte.
 - **Reverse Tabnabbing & en-têtes** : `rel="noopener noreferrer"` sur tous les liens `target="_blank"`, `X-Content-Type-Options: nosniff` et `referrer: strict-origin-when-cross-origin`.
 - **Confidentialité (OPSEC)** : seule la ville (`Thiès, Sénégal`) est affichée publiquement.

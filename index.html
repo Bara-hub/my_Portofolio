@@ -59,7 +59,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261230-2">
+    <link rel="stylesheet" href="css/styles.css?v=20261230-3">
     <!-- EmailJS SDK avec vérification d'intégrité (SRI) -->
     <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
         integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
@@ -79,7 +79,7 @@
     <!-- Fallback sans JavaScript -->
     <noscript>
         <div class="noscript-banner">
-            JavaScript est désactivé. Le portfolio reste lisible, mais le terminal interactif, les filtres et le formulaire d'envoi nécessitent JavaScript.
+            JavaScript est désactivé. Le portfolio reste lisible, mais les filtres, le changement de langue, le thème et le formulaire d'envoi nécessitent JavaScript.
         </div>
     </noscript>
 
@@ -208,33 +208,6 @@
                                 </svg>
                                 <span data-i18n="hero.ctaCv">Télécharger mon CV</span>
                             </a>
-                            <button type="button" id="cliToggleBtn" class="btn btn-cli" aria-expanded="false"
-                                aria-controls="interactiveCli">
-                                <span aria-hidden="true">&gt;_</span>
-                                <span data-i18n="hero.ctaCli">Terminal interactif</span>
-                            </button>
-                        </div>
-
-                        <!-- Terminal interactif -->
-                        <div id="interactiveCli" class="cli-panel hidden" aria-label="Terminal interactif">
-                            <div class="cli-quick-cmds">
-                                <span class="cli-hint" data-i18n="cli.hint">Commandes rapides :</span>
-                                <button type="button" class="cli-chip" data-cmd="help">help</button>
-                                <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
-                                <button type="button" class="cli-chip" data-cmd="skills">skills</button>
-                                <button type="button" class="cli-chip" data-cmd="projects">projects</button>
-                                <button type="button" class="cli-chip" data-cmd="certs">certs</button>
-                                <button type="button" class="cli-chip" data-cmd="cv">cv</button>
-                                <button type="button" class="cli-chip" data-cmd="contact">contact</button>
-                                <button type="button" class="cli-chip" data-cmd="clear">clear</button>
-                            </div>
-                            <div id="cliOutput" class="cli-output" role="log" aria-live="polite"></div>
-                            <form id="cliForm" class="cli-input-row" autocomplete="off">
-                                <label for="cliInput" class="cli-prompt">guest@bara-portfolio:~$</label>
-                                <input type="text" id="cliInput" class="cli-input" maxlength="80"
-                                    spellcheck="false" autocomplete="off"
-                                    placeholder="Tapez 'help'..." data-i18n-placeholder="cli.placeholder">
-                            </form>
                         </div>
                     </div>
                 </div>
@@ -795,7 +768,7 @@
     <!-- Conteneur de notifications Toast -->
     <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <script defer src="js/script.js?v=20261230-2"></script>
+    <script defer src="js/script.js?v=20261230-3"></script>
 </body>
 
 </html>

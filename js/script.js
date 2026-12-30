@@ -52,9 +52,6 @@ const I18N = {
     "hero.ctaProjects": "Explorer mes projets",
     "hero.ctaContact": "Me contacter",
     "hero.ctaCv": "Télécharger mon CV",
-    "hero.ctaCli": "Terminal interactif",
-    "cli.hint": "Commandes rapides :",
-    "cli.placeholder": "Tapez 'help'...",
     "skills.titlePrefix": "Compétences",
     "skills.subtitle": "Outils, Systèmes & Concepts Maîtrisés",
     "skills.c1Title": "Réseaux & Sécurité Réseau",
@@ -200,9 +197,6 @@ const I18N = {
     "hero.ctaProjects": "Explore projects",
     "hero.ctaContact": "Contact me",
     "hero.ctaCv": "Download CV (FR)",
-    "hero.ctaCli": "Interactive terminal",
-    "cli.hint": "Quick commands:",
-    "cli.placeholder": "Type 'help'...",
     "skills.titlePrefix": "IT",
     "skills.subtitle": "Tools, Systems & Core Concepts",
     "skills.c1Title": "Networking & Network Security",
@@ -581,7 +575,6 @@ let currentTheme =
   safeStorageGet(STORAGE_KEYS.theme) === "light" ? "light" : "dark";
 let techBgInstance = null;
 let typingController = null;
-let openProjectModalById = null;
 
 // ==========================================================================
 // Toast Notifications
@@ -1092,272 +1085,6 @@ function initProjectFilters() {
 }
 
 // ==========================================================================
-// Terminal interactif (sans innerHTML — 100% DOM API / textContent)
-// ==========================================================================
-function initInteractiveCli() {
-  const toggleBtn = document.getElementById("cliToggleBtn");
-  const panel = document.getElementById("interactiveCli");
-  const output = document.getElementById("cliOutput");
-  const form = document.getElementById("cliForm");
-  const input = document.getElementById("cliInput");
-  const chips = document.querySelectorAll(".cli-chip");
-
-  if (!toggleBtn || !panel || !output || !form || !input) return;
-
-  const commandHistory = [];
-  let historyIndex = -1;
-  const availableCmds = [
-    "help",
-    "whoami",
-    "skills",
-    "projects",
-    "open",
-    "certs",
-    "education",
-    "cv",
-    "contact",
-    "theme",
-    "lang",
-    "ls",
-    "pwd",
-    "date",
-    "uname",
-    "clear",
-  ];
-
-  const appendEntry = (cmdText, resText, isError = false) => {
-    const entry = document.createElement("div");
-    entry.className = "cli-entry";
-
-    if (cmdText !== null) {
-      const cmdLine = document.createElement("div");
-      cmdLine.className = "cli-entry-cmd";
-      cmdLine.textContent = `$ ${cmdText}`;
-      entry.appendChild(cmdLine);
-    }
-
-    if (resText) {
-      const resLine = document.createElement("div");
-      resLine.className = isError ? "cli-entry-err" : "cli-entry-res";
-      resLine.textContent = resText;
-      entry.appendChild(resLine);
-    }
-
-    output.appendChild(entry);
-    output.scrollTop = output.scrollHeight;
-  };
-
-  const showWelcome = () => {
-    const msg =
-      currentLang === "fr"
-        ? "Bienvenue sur bara-shell v1.0. Tapez 'help' pour voir les commandes."
-        : "Welcome to bara-shell v1.0. Type 'help' to list commands.";
-    appendEntry(null, msg, false);
-  };
-
-  const scrollToSection = (selector) => {
-    const target = document.querySelector(selector);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const runCommand = (rawInput) => {
-    const trimmed = rawInput.trim();
-    if (!trimmed) return;
-
-    commandHistory.push(trimmed);
-    historyIndex = commandHistory.length;
-
-    const parts = trimmed.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    const arg = (parts[1] || "").toLowerCase();
-    const isFr = currentLang === "fr";
-
-    switch (cmd) {
-      case "help":
-        appendEntry(
-          trimmed,
-          isFr
-            ? "Commandes disponibles :\n  help       - Afficher cette aide\n  whoami     - Profil & résumé\n  skills     - Compétences techniques\n  projects   - Liste des projets (ex: open aws)\n  certs      - Certifications Cisco CCNA\n  education  - Diplômes & stage CielOil\n  cv         - Ouvrir le CV PDF\n  contact    - Coordonnées & lien direct\n  theme      - Basculer mode sombre / clair\n  lang       - Basculer FR / EN\n  ls, pwd, date, uname, clear"
-            : "Available commands:\n  help       - Show this help\n  whoami     - Profile & summary\n  skills     - Technical skills\n  projects   - List projects (e.g., open aws)\n  certs      - Cisco CCNA certifications\n  education  - Degrees & CielOil internship\n  cv         - Open PDF CV\n  contact    - Contact info & jump\n  theme      - Toggle dark / light theme\n  lang       - Toggle FR / EN\n  ls, pwd, date, uname, clear",
-        );
-        break;
-      case "whoami":
-        appendEntry(
-          trimmed,
-          isFr
-            ? "Bara Mamadou Lamine NDIAYE — Administrateur Réseaux & Systèmes Junior | Master RESI (NetDevOps, Mention Très Bien) | Certifié CCNA | Thiès, Sénégal."
-            : "Bara Mamadou Lamine NDIAYE — Junior Network & Systems Administrator | Master RESI (NetDevOps, Highest Honors) | CCNA Certified | Thiès, Senegal.",
-        );
-        break;
-      case "skills":
-        appendEntry(
-          trimmed,
-          isFr
-            ? "• Réseaux : OSPF, BGP, VLAN, STP, OpenVPN, pfSense, iptables, IDS/IPS, ADDS/DNS/DHCP\n• Systèmes & Stockage : Debian, Ubuntu, CentOS, Kali, TrueNAS, NAS, RAID, SAN\n• Virtualisation : VMware ESXi, Proxmox VE (HA), Docker, Kubernetes\n• Cloud : AWS, Microsoft Azure, GCP\n• Automatisation & IA : Python, Bash, Ansible, Terraform, IaC, ML, Git/GitLab, CI/CD\n• Cyber & Monitoring : Nessus, DirBuster, Nagios, Zabbix, Prometheus, Grafana"
-            : "• Networking: OSPF, BGP, VLAN, STP, OpenVPN, pfSense, iptables, IDS/IPS, ADDS/DNS/DHCP\n• Systems & Storage: Debian, Ubuntu, CentOS, Kali, TrueNAS, NAS, RAID, SAN\n• Virtualization: VMware ESXi, Proxmox VE (HA), Docker, Kubernetes\n• Cloud: AWS, Microsoft Azure, GCP\n• Automation & AI: Python, Bash, Ansible, Terraform, IaC, ML, Git/GitLab, CI/CD\n• Cyber & Monitoring: Nessus, DirBuster, Nagios, Zabbix, Prometheus, Grafana",
-        );
-        break;
-      case "projects":
-        appendEntry(
-          trimmed,
-          isFr
-            ? "1. vmware     - Datacenter Virtuel (ESXi 6.5, RAID-5, ADDS)\n2. proxmox    - Cluster HA & Proxmox Backup Server\n3. truenas    - NAS TrueNAS Core, ZFS, OpenVPN\n4. flutter    - Application Mobile Flutter\n5. aws_devops - AWS + Terraform + Checkov + Ansible + GitHub Actions\nAstuce : tapez 'open aws' ou 'open proxmox'."
-            : "1. vmware     - Virtual Datacenter (ESXi 6.5, RAID-5, ADDS)\n2. proxmox    - HA Cluster & Proxmox Backup Server\n3. truenas    - TrueNAS Core NAS, ZFS, OpenVPN\n4. flutter    - Flutter Mobile App\n5. aws_devops - AWS + Terraform + Checkov + Ansible + GitHub Actions\nTip: type 'open aws' or 'open proxmox'.",
-        );
-        break;
-      case "open": {
-        const aliases = {
-          vmware: "vmware",
-          esxi: "vmware",
-          proxmox: "proxmox",
-          truenas: "truenas",
-          nas: "truenas",
-          flutter: "flutter",
-          aws: "aws_devops",
-          aws_devops: "aws_devops",
-          devops: "aws_devops",
-        };
-        const projectId = aliases[arg];
-        if (projectId && typeof openProjectModalById === "function") {
-          openProjectModalById(projectId, toggleBtn);
-          appendEntry(
-            trimmed,
-            isFr
-              ? `Ouverture du projet '${projectId}'...`
-              : `Opening project '${projectId}'...`,
-          );
-        } else {
-          appendEntry(
-            trimmed,
-            isFr
-              ? "Usage : open <vmware|proxmox|truenas|flutter|aws>"
-              : "Usage: open <vmware|proxmox|truenas|flutter|aws>",
-            true,
-          );
-        }
-        break;
-      }
-      case "certs":
-        appendEntry(
-          trimmed,
-          "Cisco Networking Academy (Credly):\n• Introduction to Networks (ITN)\n• Switching, Routing, and Wireless Essentials (SRWE)\n• Enterprise Networking, Security, and Automation (ENSA)",
-        );
-        scrollToSection("#certifications");
-        break;
-      case "education":
-        appendEntry(
-          trimmed,
-          isFr
-            ? "• Août–Nov. 2026 : Stagiaire Support IT – HelpDesk N1/N2 (CielOil, Dakar)\n• 2024–2026 : Master RESI — NetDevOps (GROUPE ISI) — Mention Très Bien\n• 2020–2023 : Licence Informatique Web, Mobile & Gaming (UNCHK) — Mention Assez Bien\n• 2019 : Baccalauréat Série L2 (Lycée El Hadj Malick Sy) — Mention Passable"
-            : "• Aug–Nov 2026: IT Support Intern – HelpDesk L1/L2 (CielOil, Dakar)\n• 2024–2026: Master RESI — NetDevOps (GROUPE ISI) — Highest Honors\n• 2020–2023: B.Sc. Computer Science Web, Mobile & Gaming (UNCHK) — Honors\n• 2019: High School Diploma Series L2 (Lycée El Hadj Malick Sy)",
-        );
-        break;
-      case "cv":
-        window.open(CV_URL, "_blank", "noopener,noreferrer");
-        appendEntry(
-          trimmed,
-          isFr
-            ? "Ouverture de cv/CV DE BML - FR.pdf dans un nouvel onglet."
-            : "Opening cv/CV DE BML - FR.pdf in a new tab.",
-        );
-        break;
-      case "contact":
-        appendEntry(
-          trimmed,
-          "Email    : bara.ndiaye0124@gmail.com\nTel      : +221 78 524 11 20\nLinkedIn : linkedin.com/in/bara-mamadou-lamine-ndiaye-507133457\nGitHub   : github.com/Bara-hub\nLoc      : Thiès, Sénégal",
-        );
-        scrollToSection("#contact");
-        break;
-      case "theme":
-        applyTheme(currentTheme === "dark" ? "light" : "dark", true);
-        appendEntry(trimmed, `theme=${currentTheme}`);
-        break;
-      case "lang":
-        applyLanguage(currentLang === "fr" ? "en" : "fr", true);
-        appendEntry(trimmed, `lang=${currentLang}`);
-        break;
-      case "ls":
-        appendEntry(
-          trimmed,
-          "index.html  css/  js/  cv/  README.md",
-        );
-        break;
-      case "pwd":
-        appendEntry(trimmed, "/home/guest/bara-portfolio");
-        break;
-      case "date":
-        appendEntry(trimmed, new Date().toLocaleString(isFr ? "fr-FR" : "en-US"));
-        break;
-      case "uname":
-        appendEntry(trimmed, "BaraOS 2.6 NetDevOps x86_64 GNU/Portfolio");
-        break;
-      case "clear":
-        output.textContent = "";
-        break;
-      default:
-        appendEntry(
-          trimmed,
-          isFr
-            ? `bash: ${cmd}: commande introuvable. Tapez 'help'.`
-            : `bash: ${cmd}: command not found. Type 'help'.`,
-          true,
-        );
-    }
-  };
-
-  toggleBtn.addEventListener("click", () => {
-    const isHidden = panel.classList.contains("hidden");
-    panel.classList.toggle("hidden", !isHidden);
-    toggleBtn.setAttribute("aria-expanded", isHidden ? "true" : "false");
-    if (isHidden) {
-      if (output.childElementCount === 0) showWelcome();
-      input.focus();
-    }
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    runCommand(input.value);
-    input.value = "";
-  });
-
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowUp") {
-      e.preventDefault();
-      if (historyIndex > 0) {
-        historyIndex--;
-        input.value = commandHistory[historyIndex];
-      }
-    } else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (historyIndex < commandHistory.length - 1) {
-        historyIndex++;
-        input.value = commandHistory[historyIndex];
-      } else {
-        historyIndex = commandHistory.length;
-        input.value = "";
-      }
-    } else if (e.key === "Tab") {
-      e.preventDefault();
-      const val = input.value.trim().toLowerCase();
-      if (!val) return;
-      const match = availableCmds.find((c) => c.startsWith(val));
-      if (match) input.value = match;
-    }
-  });
-
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const cmd = chip.getAttribute("data-cmd");
-      if (cmd) {
-        runCommand(cmd);
-        input.focus();
-      }
-    });
-  });
-}
-
-// ==========================================================================
 // Animations au scroll (IntersectionObserver)
 // ==========================================================================
 function initScrollAnimations() {
@@ -1724,8 +1451,6 @@ function initProjectModal() {
     }
   };
 
-  openProjectModalById = openModal;
-
   openBtns.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1773,5 +1498,4 @@ initLanguageToggle();
 initCopyButtons();
 initProjectFilters();
 initProjectModal();
-initInteractiveCli();
 initContactForm();
