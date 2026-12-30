@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -7,8 +7,13 @@
     <title>Bara Mamadou Lamine NDIAYE | Portfolio IT</title>
     <meta name="description"
         content="Portfolio de Bara Mamadou Lamine NDIAYE — Administrateur Réseaux et Systèmes Informatiques Junior, jeune diplômé Master RESI (NetDevOps), certifié CCNA.">
-    
+    <link rel="canonical" href="https://bara-hub.github.io/my_Portofolio/">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d16'/%3E%3Ctext x='50%25' y='54%25' font-family='monospace' font-weight='700' font-size='28' fill='%2300d2ff' text-anchor='middle' dominant-baseline='middle'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+
     <!-- Sécurité & Bonnes pratiques -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -16,13 +21,37 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bara-hub.github.io/my_Portofolio/">
     <meta property="og:title" content="Bara Mamadou Lamine NDIAYE | Portfolio IT">
-    <meta property="og:description" content="Administrateur Réseaux et Systèmes Informatiques Junior — Master RESI (NetDevOps), certifié CCNA, virtualisation, Cloud et automatisation.">
+    <meta property="og:description"
+        content="Administrateur Réseaux et Systèmes Informatiques Junior — Master RESI (NetDevOps), certifié CCNA, virtualisation, Cloud et automatisation.">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary">
     <meta property="twitter:url" content="https://bara-hub.github.io/my_Portofolio/">
     <meta property="twitter:title" content="Bara Mamadou Lamine NDIAYE | Portfolio IT">
-    <meta property="twitter:description" content="Administrateur Réseaux et Systèmes Informatiques Junior — Master RESI (NetDevOps), certifié CCNA, virtualisation, Cloud et automatisation.">
+    <meta property="twitter:description"
+        content="Administrateur Réseaux et Systèmes Informatiques Junior — Master RESI (NetDevOps), certifié CCNA, virtualisation, Cloud et automatisation.">
+
+    <!-- Données structurées SEO (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bara Mamadou Lamine NDIAYE",
+        "jobTitle": "Administrateur Réseaux et Systèmes Informatiques Junior",
+        "url": "https://bara-hub.github.io/my_Portofolio/",
+        "email": "mailto:bara.ndiaye0124@gmail.com",
+        "telephone": "+221785241120",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Thiès",
+            "addressCountry": "SN"
+        },
+        "sameAs": [
+            "https://www.linkedin.com/in/bara-mamadou-lamine-ndiaye-507133457",
+            "https://github.com/Bara-hub"
+        ]
+    }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,57 +60,97 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <!-- EmailJS SDK -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- EmailJS SDK avec vérification d'intégrité (SRI) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+        integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
+        crossorigin="anonymous"></script>
 </head>
 
 <body>
+    <!-- Lien d'évitement accessibilité -->
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Aller au contenu principal</a>
+
+    <!-- Barre de progression de lecture -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Background Animation Canvas -->
-    <canvas id="tech-bg"></canvas>
+    <canvas id="tech-bg" aria-hidden="true"></canvas>
+
+    <!-- Fallback sans JavaScript -->
+    <noscript>
+        <div class="noscript-banner">
+            JavaScript est désactivé. Le portfolio reste lisible, mais le terminal interactif, les filtres et le formulaire d'envoi nécessitent JavaScript.
+        </div>
+    </noscript>
 
     <!-- Navigation -->
-    <nav class="glass-nav" id="navbar">
+    <nav class="glass-nav" id="navbar" aria-label="Navigation principale">
         <div class="nav-container">
             <a href="#accueil" class="logo">
                 <span class="icon" role="img" aria-label="Éclair">⚡</span>
                 <span class="text">BML<span class="highlight">NDIAYE</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#accueil" class="nav-link active">Accueil</a></li>
-                <li><a href="#competences" class="nav-link">Compétences</a></li>
-                <li><a href="#certifications" class="nav-link">Certifications</a></li>
-                <li><a href="#parcours" class="nav-link">Parcours</a></li>
-                <li><a href="#projets" class="nav-link">Projets</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+            <ul class="nav-links" id="primaryNavLinks">
+                <li><a href="#accueil" class="nav-link active" data-i18n="nav.home">Accueil</a></li>
+                <li><a href="#competences" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
+                <li><a href="#certifications" class="nav-link" data-i18n="nav.certs">Certifications</a></li>
+                <li><a href="#parcours" class="nav-link" data-i18n="nav.timeline">Parcours</a></li>
+                <li><a href="#projets" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <button class="mobile-menu-btn" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-controls">
+                <button type="button" id="langToggle" class="control-btn" aria-label="Switch language to English"
+                    title="FR / EN">
+                    <span class="lang-label">EN</span>
+                </button>
+                <button type="button" id="themeToggle" class="control-btn" aria-label="Activer le mode clair"
+                    aria-pressed="false" title="Mode sombre / clair">
+                    <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false"
+                    aria-controls="primaryNavLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
         <!-- Hero Section -->
         <header id="accueil" class="section hero">
             <div class="container">
                 <div class="hero-content glass-panel">
                     <div class="terminal-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
+                        <span class="dot red" aria-hidden="true"></span>
+                        <span class="dot yellow" aria-hidden="true"></span>
+                        <span class="dot green" aria-hidden="true"></span>
                         <span class="title">root@bara-ndiaye:~</span>
                     </div>
                     <div class="terminal-body">
-                        <p class="command">> whoami</p>
+                        <p class="command">&gt; whoami</p>
                         <h1 class="main-title">Bara Mamadou <span class="gradient-text">Lamine NDIAYE</span></h1>
                         <p class="subtitle" id="typing-container">
-                            <span id="typing-text"></span><span class="cursor">|</span>
+                            <span id="typing-text"></span><span class="cursor" aria-hidden="true">|</span>
                         </p>
-                        <p class="description">
+                        <p class="description" data-i18n="hero.desc">
                             Jeune diplômé en Administration des Réseaux et Systèmes Informatiques, avec des
                             connaissances en virtualisation, administration Windows/Linux, Cloud et automatisation
                             (Python, Ansible). Certifié CCNA, je suis motivé à développer mes compétences et à
@@ -91,51 +160,81 @@
                         <!-- Atouts and soft skills -->
                         <div class="soft-skills-container mb-lg">
                             <span class="soft-skill-tag">
-                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Adaptabilité et apprentissage rapide
+                                <span data-i18n="hero.soft1">Adaptabilité et apprentissage rapide</span>
                             </span>
                             <span class="soft-skill-tag">
-                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Gestion de projet et organisation
+                                <span data-i18n="hero.soft2">Gestion de projet et organisation</span>
                             </span>
                             <span class="soft-skill-tag">
-                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Communication technique et pédagogie
+                                <span data-i18n="hero.soft3">Communication technique et pédagogie</span>
                             </span>
                             <span class="soft-skill-tag">
-                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Travail d'équipe et collaboration
+                                <span data-i18n="hero.soft4">Travail d'équipe et collaboration</span>
                             </span>
                             <span class="soft-skill-tag">
-                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="tag-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Résolution de problèmes complexes
+                                <span data-i18n="hero.soft5">Résolution de problèmes complexes</span>
                             </span>
                         </div>
 
                         <div class="hero-actions">
-                            <a href="#projets" class="btn btn-primary">Explorer mes projets <span
-                                    class="arrow">→</span></a>
-                            <a href="#contact" class="btn btn-secondary">Me contacter</a>
-                            <a href="cv/CV%20DE%20BML%20-%20FR.pdf" target="_blank" rel="noopener noreferrer" download="CV DE BML - FR.pdf" class="btn btn-cv">
-                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <a href="#projets" class="btn btn-primary">
+                                <span data-i18n="hero.ctaProjects">Explorer mes projets</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Me contacter</a>
+                            <a href="cv/CV%20DE%20BML%20-%20FR.pdf" target="_blank" rel="noopener noreferrer"
+                                download="CV DE BML - FR.pdf" class="btn btn-cv">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                     <polyline points="14 2 14 8 20 8"></polyline>
                                     <line x1="16" y1="13" x2="8" y2="13"></line>
                                     <line x1="16" y1="17" x2="8" y2="17"></line>
                                     <polyline points="10 9 9 9 8 9"></polyline>
                                 </svg>
-                                Télécharger mon CV
+                                <span data-i18n="hero.ctaCv">Télécharger mon CV</span>
                             </a>
+                            <button type="button" id="cliToggleBtn" class="btn btn-cli" aria-expanded="false"
+                                aria-controls="interactiveCli">
+                                <span aria-hidden="true">&gt;_</span>
+                                <span data-i18n="hero.ctaCli">Terminal interactif</span>
+                            </button>
+                        </div>
+
+                        <!-- Terminal interactif -->
+                        <div id="interactiveCli" class="cli-panel hidden" aria-label="Terminal interactif">
+                            <div class="cli-quick-cmds">
+                                <span class="cli-hint" data-i18n="cli.hint">Commandes rapides :</span>
+                                <button type="button" class="cli-chip" data-cmd="help">help</button>
+                                <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+                                <button type="button" class="cli-chip" data-cmd="skills">skills</button>
+                                <button type="button" class="cli-chip" data-cmd="projects">projects</button>
+                                <button type="button" class="cli-chip" data-cmd="certs">certs</button>
+                                <button type="button" class="cli-chip" data-cmd="cv">cv</button>
+                                <button type="button" class="cli-chip" data-cmd="contact">contact</button>
+                                <button type="button" class="cli-chip" data-cmd="clear">clear</button>
+                            </div>
+                            <div id="cliOutput" class="cli-output" role="log" aria-live="polite"></div>
+                            <form id="cliForm" class="cli-input-row" autocomplete="off">
+                                <label for="cliInput" class="cli-prompt">guest@bara-portfolio:~$</label>
+                                <input type="text" id="cliInput" class="cli-input" maxlength="80"
+                                    spellcheck="false" autocomplete="off"
+                                    placeholder="Tapez 'help'..." data-i18n-placeholder="cli.placeholder">
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -146,29 +245,29 @@
         <section id="competences" class="section dark-section">
             <div class="container container-lg">
                 <div class="section-heading">
-                    <h2 class="section-title">Compétences <span class="highlight">IT</span></h2>
-                    <p class="section-subtitle">Outils, Systèmes & Concepts Maîtrisés</p>
+                    <h2 class="section-title"><span data-i18n="skills.titlePrefix">Compétences</span> <span class="highlight">IT</span></h2>
+                    <p class="section-subtitle" data-i18n="skills.subtitle">Outils, Systèmes &amp; Concepts Maîtrisés</p>
                 </div>
 
                 <div class="skills-grid">
                     <!-- Réseaux & Sécurité Réseau -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-blue">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <line x1="2" y1="12" x2="22" y2="12"></line>
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                             </svg>
                         </div>
-                        <h3>Réseaux & Sécurité Réseau</h3>
-                        <p>Routage, commutation, services d'infrastructure Windows et sécurisation des réseaux d'entreprise.</p>
+                        <h3 data-i18n="skills.c1Title">Réseaux &amp; Sécurité Réseau</h3>
+                        <p data-i18n="skills.c1Desc">Routage, commutation, services d'infrastructure Windows et sécurisation des réseaux d'entreprise.</p>
                         <div class="tech-tags">
                             <span>Routage (OSPF, BGP)</span>
                             <span>Switching (VLAN, STP)</span>
-                            <span>TCP/IP & QoS</span>
+                            <span>TCP/IP &amp; QoS</span>
                             <span>VPN (OpenVPN)</span>
                             <span>Firewall (pfSense, iptables)</span>
-                            <span>Sécurité Réseau (IDS/IPS)</span>
+                            <span>IDS/IPS</span>
                             <span>ADDS, DNS, DHCP</span>
                             <span>PuTTY</span>
                         </div>
@@ -177,36 +276,36 @@
                     <!-- Linux & Stockage -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-pink">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
                                 <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
                                 <line x1="6" y1="6" x2="6.01" y2="6"></line>
                                 <line x1="6" y1="18" x2="6.01" y2="18"></line>
                             </svg>
                         </div>
-                        <h3>Linux & Stockage</h3>
-                        <p>Administration de systèmes Linux multi-distributions et solutions de stockage d'entreprise redondantes.</p>
+                        <h3 data-i18n="skills.c2Title">Linux &amp; Stockage</h3>
+                        <p data-i18n="skills.c2Desc">Administration de systèmes Linux multi-distributions et solutions de stockage d'entreprise redondantes.</p>
                         <div class="tech-tags">
                             <span>Debian</span>
                             <span>Ubuntu</span>
                             <span>CentOS</span>
                             <span>Kali Linux</span>
-                            <span>NAS & TrueNAS</span>
-                            <span>RAID & SAN</span>
+                            <span>NAS &amp; TrueNAS</span>
+                            <span>RAID &amp; SAN</span>
                         </div>
                     </div>
 
                     <!-- Virtualisation & Conteneurisation -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-purple">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                                 <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                                 <line x1="12" y1="22.08" x2="12" y2="12"></line>
                             </svg>
                         </div>
-                        <h3>Virtualisation & Conteneurisation</h3>
-                        <p>Déploiement et maintien en conditions opérationnelles de clusters virtualisés et d'architectures conteneurisées.</p>
+                        <h3 data-i18n="skills.c3Title">Virtualisation &amp; Conteneurisation</h3>
+                        <p data-i18n="skills.c3Desc">Déploiement et maintien en conditions opérationnelles de clusters virtualisés et d'architectures conteneurisées.</p>
                         <div class="tech-tags">
                             <span>VMware ESXi</span>
                             <span>Proxmox VE (HA Cluster)</span>
@@ -218,12 +317,12 @@
                     <!-- Cloud & Multicloud -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-green">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
                             </svg>
                         </div>
-                        <h3>Cloud & Multicloud</h3>
-                        <p>Conception, interconnexion et administration d'infrastructures résilientes sur les principaux clouds publics.</p>
+                        <h3 data-i18n="skills.c4Title">Cloud &amp; Multicloud</h3>
+                        <p data-i18n="skills.c4Desc">Conception, interconnexion et administration d'infrastructures résilientes sur les principaux clouds publics.</p>
                         <div class="tech-tags">
                             <span>AWS (EC2, S3, VPC)</span>
                             <span>Microsoft Azure (VM, VNet)</span>
@@ -234,20 +333,20 @@
                     <!-- IA, Automatisation & Versionning -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-pink">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="16 18 22 12 16 6"></polyline>
                                 <polyline points="8 6 2 12 8 18"></polyline>
                             </svg>
                         </div>
-                        <h3>IA, Automatisation & Versionning</h3>
-                        <p>Scripting, Infrastructure as Code (IaC), gestion de configurations, CI/CD et bases en Machine Learning.</p>
+                        <h3 data-i18n="skills.c5Title">IA, Automatisation &amp; Versionning</h3>
+                        <p data-i18n="skills.c5Desc">Scripting, Infrastructure as Code (IaC), gestion de configurations, CI/CD et bases en Machine Learning.</p>
                         <div class="tech-tags">
-                            <span>Python & Bash</span>
-                            <span>Ansible & Terraform</span>
-                            <span>IaC & NetDevOps</span>
+                            <span>Python &amp; Bash</span>
+                            <span>Ansible &amp; Terraform</span>
+                            <span>IaC &amp; NetDevOps</span>
                             <span>Machine Learning</span>
                             <span>Traitement de données</span>
-                            <span>Git & GitLab</span>
+                            <span>Git &amp; GitLab</span>
                             <span>CI/CD</span>
                         </div>
                     </div>
@@ -255,12 +354,12 @@
                     <!-- Cybersécurité & Monitoring -->
                     <div class="skill-card glass-panel">
                         <div class="skill-icon neon-blue">
-                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="skill-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                             </svg>
                         </div>
-                        <h3>Cybersécurité & Monitoring</h3>
-                        <p>Analyse de vulnérabilités, supervision proactive et visualisation des métriques système et réseau.</p>
+                        <h3 data-i18n="skills.c6Title">Cybersécurité &amp; Monitoring</h3>
+                        <p data-i18n="skills.c6Desc">Analyse de vulnérabilités, supervision proactive et visualisation des métriques système et réseau.</p>
                         <div class="tech-tags">
                             <span>Nessus</span>
                             <span>DirBuster</span>
@@ -278,15 +377,15 @@
         <section id="certifications" class="section">
             <div class="container container-lg">
                 <div class="section-heading">
-                    <h2 class="section-title">🏆 Certifications <span class="highlight">Officielles</span></h2>
-                    <p class="section-subtitle">Titres validés et badges de compétences académiques</p>
+                    <h2 class="section-title"><span role="img" aria-label="Trophée">🏆</span> <span data-i18n="certs.titlePrefix">Certifications</span> <span class="highlight" data-i18n="certs.titleHighlight">Officielles</span></h2>
+                    <p class="section-subtitle" data-i18n="certs.subtitle">Titres validés et badges de compétences académiques</p>
                 </div>
 
                 <div class="certifications-grid">
                     <!-- Cert 1 -->
                     <div class="cert-card glass-panel">
                         <div class="cert-icon-wrapper">
-                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
                                 <path d="M2 17l10 5 10-5"></path>
                                 <path d="M2 12l10 5 10-5"></path>
@@ -295,10 +394,10 @@
                         <div class="cert-content">
                             <span class="cert-issuer">Cisco Networking Academy</span>
                             <h3 class="cert-name">Introduction to Networks</h3>
-                            <p class="cert-desc">Configuration des commutateurs et routeurs, architecture réseau IP, protocoles de communication de base.</p>
+                            <p class="cert-desc" data-i18n="certs.c1Desc">Configuration des commutateurs et routeurs, architecture réseau IP, protocoles de communication de base.</p>
                             <a href="https://www.credly.com/badges/e7029a5f-89c4-4a47-9326-652bb4211c29" target="_blank" rel="noopener noreferrer" class="btn btn-cert">
-                                <span>Vérifier le badge</span>
-                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                <span data-i18n="certs.verify">Vérifier le badge</span>
+                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </a>
                         </div>
                     </div>
@@ -306,7 +405,7 @@
                     <!-- Cert 2 -->
                     <div class="cert-card glass-panel">
                         <div class="cert-icon-wrapper">
-                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="3"></circle>
                                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                             </svg>
@@ -314,10 +413,10 @@
                         <div class="cert-content">
                             <span class="cert-issuer">Cisco Networking Academy</span>
                             <h3 class="cert-name">Switching, Routing, and Wireless Essentials</h3>
-                            <p class="cert-desc">Configuration des VLANs, routage inter-VLAN, protocoles DHCP, STP, EtherChannel et réseaux sans fil.</p>
+                            <p class="cert-desc" data-i18n="certs.c2Desc">Configuration des VLANs, routage inter-VLAN, protocoles DHCP, STP, EtherChannel et réseaux sans fil.</p>
                             <a href="https://www.credly.com/badges/d6a1c811-3012-4d15-955f-a26a1d7a959a" target="_blank" rel="noopener noreferrer" class="btn btn-cert">
-                                <span>Vérifier le badge</span>
-                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                <span data-i18n="certs.verify">Vérifier le badge</span>
+                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </a>
                         </div>
                     </div>
@@ -325,7 +424,7 @@
                     <!-- Cert 3 -->
                     <div class="cert-card glass-panel">
                         <div class="cert-icon-wrapper">
-                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="cert-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
@@ -333,10 +432,10 @@
                         <div class="cert-content">
                             <span class="cert-issuer">Cisco Networking Academy</span>
                             <h3 class="cert-name">Enterprise Networking, Security, and Automation</h3>
-                            <p class="cert-desc">Architecture WAN, protocoles OSPF, concepts de sécurité réseau (ACLs, VPNs), virtualisation et automatisation.</p>
+                            <p class="cert-desc" data-i18n="certs.c3Desc">Architecture WAN, protocoles OSPF, concepts de sécurité réseau (ACLs, VPNs), virtualisation et automatisation.</p>
                             <a href="https://www.credly.com/badges/efd11c48-f893-4cff-a0ca-b43b0347c57a" target="_blank" rel="noopener noreferrer" class="btn btn-cert">
-                                <span>Vérifier le badge</span>
-                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                <span data-i18n="certs.verify">Vérifier le badge</span>
+                                <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </a>
                         </div>
                     </div>
@@ -348,24 +447,24 @@
         <section id="parcours" class="section">
             <div class="container">
                 <div class="section-heading">
-                    <h2 class="section-title">Parcours <span class="highlight">Académique & Professionnel</span></h2>
-                    <p class="section-subtitle">Mon évolution académique et professionnelle depuis 2019</p>
+                    <h2 class="section-title"><span data-i18n="timeline.titlePrefix">Parcours</span> <span class="highlight" data-i18n="timeline.titleHighlight">Académique &amp; Professionnel</span></h2>
+                    <p class="section-subtitle" data-i18n="timeline.subtitle">Mon évolution académique et professionnelle depuis 2019</p>
                 </div>
 
                 <div class="projects-timeline">
                     <!-- Expérience 1 : CielOil (HelpDesk N1 / N2) -->
                     <div class="project-item left">
                         <div class="project-content glass-panel glow-border-blue">
-                            <span class="project-date">Août 2026 – Nov. 2026</span>
-                            <span class="role-badge">💼 Expérience Professionnelle</span>
-                            <h3>Stagiaire Support Informatique – HelpDesk N1 / N2</h3>
+                            <span class="project-date" data-i18n="timeline.e1Date">Août 2026 – Nov. 2026</span>
+                            <span class="role-badge" data-i18n="timeline.e1Badge">💼 Expérience Professionnelle</span>
+                            <h3 data-i18n="timeline.e1Title">Stagiaire Support Informatique – HelpDesk N1 / N2</h3>
                             <p class="company-sub">CielOil — Dakar, DK, Sénégal</p>
                             <ul class="project-features">
-                                <li>Prise en charge des demandes utilisateurs et traitement des incidents de niveau 1 et 2.</li>
-                                <li>Diagnostic et résolution des problèmes techniques (postes de travail, logiciels, imprimantes, accès, messagerie, réseau).</li>
-                                <li>Installation, configuration et déploiement de postes de travail Windows.</li>
-                                <li>Gestion des comptes et droits utilisateurs.</li>
-                                <li>Support de proximité et accompagnement des utilisateurs et des gérants.</li>
+                                <li data-i18n="timeline.e1b1">Prise en charge des demandes utilisateurs et traitement des incidents de niveau 1 et 2.</li>
+                                <li data-i18n="timeline.e1b2">Diagnostic et résolution des problèmes techniques (postes de travail, logiciels, imprimantes, accès, messagerie, réseau).</li>
+                                <li data-i18n="timeline.e1b3">Installation, configuration et déploiement de postes de travail Windows.</li>
+                                <li data-i18n="timeline.e1b4">Gestion des comptes et droits utilisateurs.</li>
+                                <li data-i18n="timeline.e1b5">Support de proximité et accompagnement des utilisateurs et des gérants.</li>
                             </ul>
                         </div>
                     </div>
@@ -374,11 +473,11 @@
                     <div class="project-item right">
                         <div class="project-content glass-panel glow-border-pink">
                             <span class="project-date">2024 – 2026</span>
-                            <span class="role-badge">🎓 Mention Très Bien</span>
-                            <h3>Master en Réseaux des Systèmes Informatiques (RESI)</h3>
+                            <span class="role-badge" data-i18n="timeline.f1Badge">🎓 Mention Très Bien</span>
+                            <h3 data-i18n="timeline.f1Title">Master en Réseaux des Systèmes Informatiques (RESI)</h3>
                             <p class="company-sub">GROUPE ISI — Dakar, DK, Sénégal</p>
                             <ul class="project-features">
-                                <li><strong>Thème :</strong> Conception d’une architecture réseau basée sur l’automatisation et la programmabilité (NetDevOps).</li>
+                                <li data-i18n="timeline.f1b1">Thème : Conception d’une architecture réseau basée sur l’automatisation et la programmabilité (NetDevOps).</li>
                             </ul>
                         </div>
                     </div>
@@ -387,11 +486,11 @@
                     <div class="project-item left">
                         <div class="project-content glass-panel glow-border-purple">
                             <span class="project-date">2020 – 2023</span>
-                            <span class="role-badge">🎓 Mention Assez Bien</span>
-                            <h3>Licence en Informatique — Développement d'applications web, mobile et gaming</h3>
+                            <span class="role-badge" data-i18n="timeline.f2Badge">🎓 Mention Assez Bien</span>
+                            <h3 data-i18n="timeline.f2Title">Licence en Informatique — Développement d'applications web, mobile et gaming</h3>
                             <p class="company-sub">Université Numérique Cheikh Hamidou Kane (UNCHK) — Thiès, TH, Sénégal</p>
                             <ul class="project-features">
-                                <li><strong>Spécialité :</strong> Web &amp; Mobile.</li>
+                                <li data-i18n="timeline.f2b1">Spécialité : Web &amp; Mobile.</li>
                             </ul>
                         </div>
                     </div>
@@ -400,8 +499,8 @@
                     <div class="project-item right">
                         <div class="project-content glass-panel glow-border-blue">
                             <span class="project-date">2019</span>
-                            <span class="role-badge">🎓 Mention Passable</span>
-                            <h3>Baccalauréat Série L2 (Sciences Sociales et Humaines)</h3>
+                            <span class="role-badge" data-i18n="timeline.f3Badge">🎓 Mention Passable</span>
+                            <h3 data-i18n="timeline.f3Title">Baccalauréat Série L2 (Sciences Sociales et Humaines)</h3>
                             <p class="company-sub">Lycée El Hadj Malick Sy — Thiès, Sénégal</p>
                         </div>
                     </div>
@@ -413,104 +512,119 @@
         <section id="projets" class="section dark-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2 class="section-title">Projets <span class="highlight">Scolaires & Réalisations</span></h2>
-                    <p class="section-subtitle">Exemples pratiques d'architectures et d'infrastructures montées.</p>
+                    <h2 class="section-title"><span data-i18n="projects.titlePrefix">Projets</span> <span class="highlight" data-i18n="projects.titleHighlight">Scolaires &amp; Réalisations</span></h2>
+                    <p class="section-subtitle" data-i18n="projects.subtitle">Exemples pratiques d'architectures et d'infrastructures montées.</p>
                 </div>
+
+                <!-- Filtres interactifs -->
+                <div class="filter-bar" id="projectFilters" role="group" aria-label="Filtrer les projets par catégorie">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+                        <span data-i18n="filter.all">Tous</span> <span class="filter-count" data-count="all">5</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="virtualisation" aria-pressed="false">
+                        <span data-i18n="filter.virt">Virtualisation</span> <span class="filter-count" data-count="virtualisation">2</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">
+                        <span data-i18n="filter.cloud">Cloud &amp; DevOps</span> <span class="filter-count" data-count="cloud">1</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="stockage" aria-pressed="false">
+                        <span data-i18n="filter.storage">Stockage</span> <span class="filter-count" data-count="stockage">1</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="dev" aria-pressed="false">
+                        <span data-i18n="filter.dev">Développement</span> <span class="filter-count" data-count="dev">1</span>
+                    </button>
+                </div>
+                <p id="filterStatus" class="sr-only" aria-live="polite"></p>
 
                 <div class="projects-grid">
 
                     <!-- Projet 1 -->
-                    <div class="glass-panel hover-scale project-card-padded">
-                        <span class="project-date project-date-block project-border-blue project-bg-blue">VMWare
-                            ESXi</span>
-                        <h3 class="project-title blue">Datacenter Virtuel</h3>
-                        <p class="project-desc">Mise en place d'une infrastructure complète sur Dell R610 et switch
-                            C2900.</p>
+                    <article class="glass-panel hover-scale project-card-padded project-card" data-category="virtualisation">
+                        <span class="project-date project-date-block project-border-blue project-bg-blue">VMware ESXi</span>
+                        <h3 class="project-title blue" data-i18n="projects.p1Title">Datacenter Virtuel</h3>
+                        <p class="project-desc" data-i18n="projects.p1Desc">Mise en place d'une infrastructure complète sur Dell R610 et switch C2900.</p>
                         <ul class="project-features small-text">
-                            <li>Création RAID-5 avec 6 disques.</li>
-                            <li>Installation hyperviseur ESXI 6.5.</li>
-                            <li>VM Windows Serveur configurée en ADDS.</li>
-                            <li>Intégration au domaine.</li>
+                            <li data-i18n="projects.p1b1">Création RAID-5 avec 6 disques.</li>
+                            <li data-i18n="projects.p1b2">Installation hyperviseur ESXi 6.5.</li>
+                            <li data-i18n="projects.p1b3">VM Windows Server configurée en ADDS.</li>
+                            <li data-i18n="projects.p1b4">Intégration au domaine.</li>
                         </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <button class="btn btn-secondary open-project-modal" data-project="vmware"
-                                style="font-size: 0.85rem; padding: 0.5rem 1rem;">Voir les détails <span
-                                    class="arrow">→</span></button>
+                        <div class="project-card-actions">
+                            <button type="button" class="btn btn-secondary btn-sm open-project-modal" data-project="vmware">
+                                <span data-i18n="projects.details">Voir les détails</span> <span class="arrow" aria-hidden="true">→</span>
+                            </button>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Projet 2 -->
-                    <div class="glass-panel hover-scale project-card-padded">
-                        <span class="project-date project-date-block project-border-pink project-bg-pink">Proxmox
-                            VE</span>
-                        <h3 class="project-title pink">Datacenter & Backup</h3>
-                        <p class="project-desc">Solutions de haute disponibilité et plan de sauvegarde avancé.</p>
+                    <article class="glass-panel hover-scale project-card-padded project-card" data-category="virtualisation">
+                        <span class="project-date project-date-block project-border-pink project-bg-pink">Proxmox VE</span>
+                        <h3 class="project-title pink" data-i18n="projects.p2Title">Datacenter &amp; Backup</h3>
+                        <p class="project-desc" data-i18n="projects.p2Desc">Solutions de haute disponibilité et plan de sauvegarde avancé.</p>
                         <ul class="project-features small-text">
-                            <li>Cluster haute disponibilité Proxmox VE.</li>
-                            <li>Configuration Proxmox Backup Server (PBS).</li>
-                            <li>Migration de VM depuis VMware ESXi.</li>
+                            <li data-i18n="projects.p2b1">Cluster haute disponibilité Proxmox VE.</li>
+                            <li data-i18n="projects.p2b2">Configuration Proxmox Backup Server (PBS).</li>
+                            <li data-i18n="projects.p2b3">Migration de VM depuis VMware ESXi.</li>
                         </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <button class="btn btn-secondary open-project-modal" data-project="proxmox"
-                                style="font-size: 0.85rem; padding: 0.5rem 1rem;">Voir les détails <span
-                                    class="arrow">→</span></button>
+                        <div class="project-card-actions">
+                            <button type="button" class="btn btn-secondary btn-sm open-project-modal" data-project="proxmox">
+                                <span data-i18n="projects.details">Voir les détails</span> <span class="arrow" aria-hidden="true">→</span>
+                            </button>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Projet 3 -->
-                    <div class="glass-panel hover-scale project-card-padded">
-                        <span
-                            class="project-date project-date-block project-border-purple project-bg-purple">TrueNAS</span>
-                        <h3 class="project-title purple">Dispositif NAS</h3>
-                        <p class="project-desc">Centralisation sécurisée du stockage d'entreprise.</p>
+                    <article class="glass-panel hover-scale project-card-padded project-card" data-category="stockage">
+                        <span class="project-date project-date-block project-border-purple project-bg-purple">TrueNAS</span>
+                        <h3 class="project-title purple" data-i18n="projects.p3Title">Dispositif NAS</h3>
+                        <p class="project-desc" data-i18n="projects.p3Desc">Centralisation sécurisée du stockage d'entreprise.</p>
                         <ul class="project-features small-text">
-                            <li>Installation TrueNAS Core v13.</li>
-                            <li>Dataset, partage et permissions utilisateurs.</li>
-                            <li>Accès distant via OpenVPN.</li>
-                            <li>Snapshots réguliers planifiés.</li>
+                            <li data-i18n="projects.p3b1">Installation TrueNAS Core v13.</li>
+                            <li data-i18n="projects.p3b2">Dataset, partage et permissions utilisateurs.</li>
+                            <li data-i18n="projects.p3b3">Accès distant via OpenVPN.</li>
+                            <li data-i18n="projects.p3b4">Snapshots réguliers planifiés.</li>
                         </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <button class="btn btn-secondary open-project-modal" data-project="truenas"
-                                style="font-size: 0.85rem; padding: 0.5rem 1rem;">Voir les détails <span
-                                    class="arrow">→</span></button>
+                        <div class="project-card-actions">
+                            <button type="button" class="btn btn-secondary btn-sm open-project-modal" data-project="truenas">
+                                <span data-i18n="projects.details">Voir les détails</span> <span class="arrow" aria-hidden="true">→</span>
+                            </button>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Projet 4 -->
-                    <div class="glass-panel hover-scale project-card-padded">
-                        <span class="project-date project-date-block project-border-green project-bg-green">Flutter
-                            Dev</span>
-                        <h3 class="project-title green">Application Mobile</h3>
-                        <p class="project-desc">Développement d'une application frontend interactive.</p>
+                    <article class="glass-panel hover-scale project-card-padded project-card" data-category="dev">
+                        <span class="project-date project-date-block project-border-green project-bg-green">Flutter Dev</span>
+                        <h3 class="project-title green" data-i18n="projects.p4Title">Application Mobile</h3>
+                        <p class="project-desc" data-i18n="projects.p4Desc">Développement d'une application frontend interactive.</p>
                         <ul class="project-features small-text">
-                            <li>Expérience utilisateur fluide (Onboarding).</li>
-                            <li>Authentification chiffrée.</li>
-                            <li>Navigation et interaction de l'interface.</li>
+                            <li data-i18n="projects.p4b1">Expérience utilisateur fluide (Onboarding).</li>
+                            <li data-i18n="projects.p4b2">Authentification chiffrée.</li>
+                            <li data-i18n="projects.p4b3">Navigation et interaction de l'interface.</li>
                         </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <button class="btn btn-secondary open-project-modal" data-project="flutter"
-                                style="font-size: 0.85rem; padding: 0.5rem 1rem;">Voir les détails <span
-                                    class="arrow">→</span></button>
+                        <div class="project-card-actions">
+                            <button type="button" class="btn btn-secondary btn-sm open-project-modal" data-project="flutter">
+                                <span data-i18n="projects.details">Voir les détails</span> <span class="arrow" aria-hidden="true">→</span>
+                            </button>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Projet 5 : DevOps & Cloud AWS -->
-                    <div class="glass-panel hover-scale project-card-padded">
-                        <span class="project-date project-date-block project-border-blue project-bg-blue">AWS & DevOps</span>
-                        <h3 class="project-title blue">Déploiement Cloud Automatisé</h3>
-                        <p class="project-desc">Pipeline CI/CD complet, IaC sécurisée et déploiement continu sur AWS.</p>
+                    <article class="glass-panel hover-scale project-card-padded project-card" data-category="cloud">
+                        <span class="project-date project-date-block project-border-blue project-bg-blue">AWS &amp; DevOps</span>
+                        <h3 class="project-title blue" data-i18n="projects.p5Title">Déploiement Cloud Automatisé</h3>
+                        <p class="project-desc" data-i18n="projects.p5Desc">Pipeline CI/CD complet, IaC sécurisée et déploiement continu sur AWS.</p>
                         <ul class="project-features small-text">
-                            <li>Provisionnement d'infrastructure AWS via Terraform.</li>
-                            <li>Audit de sécurité statique du code IaC avec Checkov.</li>
-                            <li>Configuration automatique de serveurs avec Ansible.</li>
-                            <li>Serveur Apache sur EC2 & rapports GitHub Actions.</li>
+                            <li data-i18n="projects.p5b1">Provisionnement d'infrastructure AWS via Terraform.</li>
+                            <li data-i18n="projects.p5b2">Audit de sécurité statique du code IaC avec Checkov.</li>
+                            <li data-i18n="projects.p5b3">Configuration automatique de serveurs avec Ansible.</li>
+                            <li data-i18n="projects.p5b4">Serveur Apache sur EC2 &amp; rapports GitHub Actions.</li>
                         </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <button class="btn btn-secondary open-project-modal" data-project="aws_devops"
-                                style="font-size: 0.85rem; padding: 0.5rem 1rem;">Voir les détails <span
-                                    class="arrow">→</span></button>
+                        <div class="project-card-actions">
+                            <button type="button" class="btn btn-secondary btn-sm open-project-modal" data-project="aws_devops">
+                                <span data-i18n="projects.details">Voir les détails</span> <span class="arrow" aria-hidden="true">→</span>
+                            </button>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </div>
@@ -521,34 +635,56 @@
             <div class="container">
                 <div class="contact-wrapper glass-panel">
                     <div class="contact-info">
-                        <h2>Établir un <span class="highlight">Contact</span></h2>
-                        <p>N'hésitez pas à me joindre pour des opportunités, des projets ou collaborer ensemble.</p>
+                        <h2><span data-i18n="contact.titlePrefix">Établir un</span> <span class="highlight" data-i18n="contact.titleHighlight">Contact</span></h2>
+                        <p data-i18n="contact.subtitle">N'hésitez pas à me joindre pour des opportunités, des projets ou collaborer ensemble.</p>
 
                         <div class="contact-details mb-lg">
                             <div class="contact-item">
                                 <span class="icon" role="img" aria-label="Localisation">📍</span>
-                                <div>
-                                    <span class="label">Localisation</span>
+                                <div class="contact-item-body">
+                                    <span class="label" data-i18n="contact.locationLabel">Localisation</span>
                                     <span>Thiès, Sénégal</span>
                                 </div>
                             </div>
                             <div class="contact-item">
                                 <span class="icon" role="img" aria-label="Email">📧</span>
-                                <div>
+                                <div class="contact-item-body">
                                     <span class="label">Email</span>
-                                    <a href="mailto:bara.ndiaye0124@gmail.com">bara.ndiaye0124@gmail.com</a>
+                                    <div class="copy-row">
+                                        <a href="mailto:bara.ndiaye0124@gmail.com">bara.ndiaye0124@gmail.com</a>
+                                        <button type="button" class="copy-btn" data-copy="bara.ndiaye0124@gmail.com"
+                                            data-copy-label="email" aria-label="Copier l'adresse email"
+                                            title="Copier l'email">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="contact-item">
                                 <span class="icon" role="img" aria-label="Téléphone">📞</span>
-                                <div>
-                                    <span class="label">Téléphone</span>
-                                    <a href="tel:+221785241120">+221 78 524 11 20</a>
+                                <div class="contact-item-body">
+                                    <span class="label" data-i18n="contact.phoneLabel">Téléphone</span>
+                                    <div class="copy-row">
+                                        <a href="tel:+221785241120">+221 78 524 11 20</a>
+                                        <button type="button" class="copy-btn" data-copy="+221785241120"
+                                            data-copy-label="phone" aria-label="Copier le numéro de téléphone"
+                                            title="Copier le numéro">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="contact-item">
                                 <span class="icon" role="img" aria-label="Lien LinkedIn">🔗</span>
-                                <div>
+                                <div class="contact-item-body">
                                     <span class="label">LinkedIn</span>
                                     <a target="_blank" rel="noopener noreferrer"
                                         href="https://www.linkedin.com/in/bara-mamadou-lamine-ndiaye-507133457">Bara
@@ -557,55 +693,68 @@
                             </div>
                             <div class="contact-item">
                                 <span class="icon" role="img" aria-label="Logo GitHub">🐙</span>
-                                <div>
+                                <div class="contact-item-body">
                                     <span class="label">GitHub</span>
-                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Bara-hub">Mon
-                                        GitHub</a>
+                                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Bara-hub"
+                                        data-i18n="contact.githubText">Mon GitHub</a>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Personal specifics -->
                         <div class="tech-tags tech-tags-gap">
-                            <span><span role="img" aria-label="Anniversaire">🎂</span> 26 ans</span>
+                            <span><span role="img" aria-label="Anniversaire">🎂</span> <span data-i18n="contact.age">26 ans</span></span>
                             <span><span role="img" aria-label="Localisation">📍</span> Thiès, Sénégal</span>
                         </div>
                         <div class="tech-tags tech-tags-gap mt-sm">
-                            <span>🇫🇷 Français (Courant)</span>
-                            <span>🇬🇧 Anglais (Intermédiaire)</span>
+                            <span data-i18n="contact.langFr">🇫🇷 Français (Courant)</span>
+                            <span data-i18n="contact.langEn">🇬🇧 Anglais (Intermédiaire)</span>
                         </div>
                         <div class="tech-tags tech-tags-gap mt-sm">
-                            <span><span role="img" aria-label="Ampoule">💡</span> Entrepreneuriat</span>
-                            <span><span role="img" aria-label="Loupe">🔍</span> Veille Technologique</span>
-                            <span><span role="img" aria-label="Basket">🏀</span> Sport en équipe</span>
-                            <span><span role="img" aria-label="Drapeau Japon">🇯🇵</span> Culture Japonaise</span>
+                            <span><span role="img" aria-label="Ampoule">💡</span> <span data-i18n="contact.int1">Entrepreneuriat</span></span>
+                            <span><span role="img" aria-label="Loupe">🔍</span> <span data-i18n="contact.int2">Veille Technologique</span></span>
+                            <span><span role="img" aria-label="Basket">🏀</span> <span data-i18n="contact.int3">Sport en équipe</span></span>
+                            <span><span role="img" aria-label="Drapeau Japon">🇯🇵</span> <span data-i18n="contact.int4">Culture Japonaise</span></span>
                         </div>
                     </div>
 
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <!-- Champ Honeypot invisible anti-spam -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Ne pas remplir</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <div class="form-row mb-md">
                             <div class="form-group flex-1 m-0">
-                                <label for="firstname">Prénom</label>
-                                <input type="text" id="firstname" required placeholder="Votre prénom">
+                                <label for="firstname" data-i18n="form.firstname">Prénom</label>
+                                <input type="text" id="firstname" required maxlength="60" autocomplete="given-name"
+                                    placeholder="Votre prénom" data-i18n-placeholder="form.firstnamePh">
                             </div>
                             <div class="form-group flex-1 m-0">
-                                <label for="lastname">Nom</label>
-                                <input type="text" id="lastname" required placeholder="Votre nom">
+                                <label for="lastname" data-i18n="form.lastname">Nom</label>
+                                <input type="text" id="lastname" required maxlength="60" autocomplete="family-name"
+                                    placeholder="Votre nom" data-i18n-placeholder="form.lastnamePh">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="email">Votre Email</label>
-                            <input type="email" id="email" required placeholder="adresse@exemple.com">
+                            <label for="email" data-i18n="form.email">Votre Email</label>
+                            <input type="email" id="email" required maxlength="120" autocomplete="email"
+                                placeholder="adresse@exemple.com" data-i18n-placeholder="form.emailPh">
                         </div>
                         <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" rows="5" required placeholder="Objet de votre message..."></textarea>
+                            <div class="label-row">
+                                <label for="message" data-i18n="form.message">Message</label>
+                                <span id="charCounter" class="char-counter" aria-live="polite">0 / 1500</span>
+                            </div>
+                            <textarea id="message" rows="5" required maxlength="1500"
+                                placeholder="Objet de votre message..." data-i18n-placeholder="form.messagePh"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
-                            Envoyer le message <span class="loader hidden"></span>
+                            <span id="submitBtnText" data-i18n="form.submit">Envoyer le message</span>
+                            <span class="loader hidden" id="submitLoader" aria-hidden="true"></span>
                         </button>
-                        <p id="formStatus" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem;">
-                        </p>
+                        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -614,34 +763,37 @@
 
     <!-- Back to Top Button -->
     <a href="#accueil" class="back-to-top" id="backToTop" aria-label="Retour en haut">
-        <span class="arrow">↑</span>
+        <span class="arrow" aria-hidden="true">↑</span>
     </a>
 
     <footer>
         <div class="container text-center mb-md">
-            <p class="footer-quote">
+            <p class="footer-quote" data-i18n="footer.quote">
                 "Concevoir des infrastructures fiables, automatiser pour simplifier, sécuriser pour pérenniser."
             </p>
         </div>
         <div class="container footer-content">
-            <p>&copy; <span id="year"></span> Bara Mamadou Lamine NDIAYE. Portfolio professionnel | Tous droits réservés.</p>
+            <p>&copy; <span id="year"></span> Bara Mamadou Lamine NDIAYE. <span data-i18n="footer.rights">Portfolio professionnel | Tous droits réservés.</span></p>
             <div class="status-indicator">
-                <span class="pulse-dot"></span> SI Opérationnel
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="footer.status">SI Opérationnel</span>
             </div>
         </div>
     </footer>
 
     <!-- Project Modal -->
-    <div id="projectModal" class="modal-overlay">
+    <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        aria-hidden="true">
         <div class="modal-content glass-panel">
-            <button class="close-modal" aria-label="Fermer">&times;</button>
+            <button type="button" class="close-modal" id="closeModalBtn" aria-label="Fermer">&times;</button>
             <div id="modalBody" class="modal-body">
-                <!-- Content injected via JS -->
+                <!-- Contenu injecté de manière sécurisée via JS -->
             </div>
         </div>
     </div>
 
-    <!-- Scroll to Top Button is handled by the unified anchor -->
+    <!-- Conteneur de notifications Toast -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script defer src="js/script.js"></script>
 </body>

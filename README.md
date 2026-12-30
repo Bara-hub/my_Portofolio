@@ -37,15 +37,18 @@ Ce portfolio est un site statique moderne (sans framework lourd), conçu avec un
 
 ## Fonctionnalités
 
-- **Navigation sticky intelligente** : mise en surbrillance automatique de la section active via `IntersectionObserver` et défilement fluide (`scroll-behavior: smooth`).
-- **Menu mobile animé** : tiroir latéral responsive avec fermeture automatique au clic sur un lien.
-- **Effet machine à écrire (*typing effect*)** dans la section d'accueil présentant les rôles clés (Admin Réseaux & Systèmes, Master RESI NetDevOps, CCNA, Support IT HelpDesk N1/N2).
-- **Arrière-plan interactif (`TechBackground`)** : réseau de nœuds connectés sur `<canvas>` réagissant à la souris, avec adaptation de densité sur mobile et arrêt automatique via `IntersectionObserver` et `visibilitychange`.
-- **Animations au défilement** : révélation progressive fluide des cartes et sections.
-- **Modale interactive de projets** : affichage détaillé de l'architecture et des réalisations techniques pour chaque projet (fermeture par bouton, clic extérieur ou touche `Échap`).
-- **Téléchargement direct du CV** en PDF depuis la section d'accueil.
-- **Formulaire de contact fonctionnel** via **EmailJS**, avec validation d'email côté client, vérification de disponibilité du SDK et retours d'état visuels (`ACK` / erreur).
-- **Bouton de retour en haut** (`#backToTop`) apparaissant après `300 px` de défilement.
+- **Navigation sticky intelligente** : mise en surbrillance automatique de la section active via `IntersectionObserver`, défilement fluide et **barre de progression de lecture** en haut de page.
+- **Mode Sombre / Clair** : bascule de thème avec mémorisation `localStorage` et adaptation dynamique des couleurs du fond `<canvas>`.
+- **Bilingue FR / EN dynamique** : traduction complète à la volée (navigation, textes, projets, modales, terminal interactif, messages de formulaire et `<title>`) avec mémorisation `localStorage`.
+- **Terminal interactif intégré (`bara-shell`)** : commandes `help`, `whoami`, `skills`, `projects`, `open <projet>`, `certs`, `education`, `cv`, `contact`, `theme`, `lang`, `ls`, `pwd`, `date`, `uname`, `clear`, avec historique (`↑`/`↓`), autocomplétion (`Tab`) et raccourcis cliquables.
+- **Filtres interactifs de projets** : filtrage dynamique par domaine (*Tous*, *Virtualisation*, *Cloud & DevOps*, *Stockage*, *Développement*) avec compteurs et annonces `aria-live`.
+- **Menu mobile animé** : tiroir latéral responsive avec fermeture au clic ou à la touche `Échap` (`aria-expanded`).
+- **Effet machine à écrire (*typing effect*)** multilingue dans la section d'accueil.
+- **Arrière-plan interactif (`TechBackground`)** : réseau de nœuds connectés sur `<canvas>` réagissant à la souris, pause automatique hors vue / onglet masqué et respect de `prefers-reduced-motion`.
+- **Modale interactive accessible** : focus trap clavier, `role="dialog"`, `aria-modal="true"`, restauration du focus à la fermeture et rendu 100 % DOM API (sans `innerHTML`).
+- **Copie rapide & notifications Toast** : boutons de copie en un clic pour l'email et le téléphone avec retour visuel (`role="status"`).
+- **Formulaire de contact sécurisé (EmailJS v4)** : champ honeypot anti-spam, `maxlength`, compteur de caractères en temps réel (`0 / 1500`), cooldown anti-rebond (`60 s`), validation stricte et spinner de chargement.
+- **Bouton de retour en haut** (`#backToTop`) et lien d'évitement *Aller au contenu principal*.
 
 ---
 
@@ -80,8 +83,7 @@ Ce portfolio est un site statique moderne (sans framework lourd), conçu avec un
 my-portofolio/
 ├── .github/
 │   └── workflows/
-│       ├── static.yml              # Déploiement statique sur GitHub Pages
-│       └── jekyll-gh-pages.yml     # Workflow Jekyll (redondant — voir recommandations)
+│       └── static.yml              # Workflow unique GitHub Pages (actions épinglées SHA, dossier _site isolé)
 ├── css/
 │   └── styles.css                  # Styles globaux, thème, modale et responsive
 ├── cv/
@@ -144,28 +146,28 @@ Pour l'adapter à votre propre compte EmailJS :
 
 ## Déploiement (GitHub Pages)
 
-Le dépôt est configuré pour se déployer automatiquement sur **GitHub Pages** à chaque `push` sur la branche `main`.
-
-> **Note de maintenance CI/CD** : deux workflows (`static.yml` et `jekyll-gh-pages.yml`) sont actuellement présents sur le même groupe de concurrence `pages`. Il est recommandé de ne conserver qu'un seul workflow (`static.yml`) et de restreindre les fichiers publiés aux ressources publiques (`index.html`, `css/`, `js/`, `cv/`) afin d'éviter l'exposition des fichiers internes (`.md`, `.txt`).
+Le dépôt utilise un **workflow unique** ([`.github/workflows/static.yml`](./.github/workflows/static.yml)) déclenché à chaque `push` sur `main` :
+- Actions officielles **épinglées par SHA complet** (prévention des risques *supply chain*).
+- Permissions minimales (`contents: read`, `pages: write`, `id-token: write`).
+- Publication isolée via `_site/` contenant **uniquement** les fichiers publics (`index.html`, `css/`, `js/`, `cv/`) afin de ne jamais exposer la documentation interne (`README.md`, `portfolio_audit_report.md`).
 
 ---
 
 ## Sécurité, Performance & Bonnes pratiques
 
 ### Mesures en place
-- Protection **Reverse Tabnabbing** : attribut `rel="noopener noreferrer"` sur tous les liens `target="_blank"`.
-- Métadonnées de sécurité : `X-Content-Type-Options: nosniff` et `referrer: strict-origin-when-cross-origin`.
-- Prévention **XSS** : validation stricte d'email côté client et écriture des statuts via `textContent` (aucun `eval`, `new Function` ou `document.write`).
-- **Confidentialité (OPSEC)** : seule la ville (`Thiès, Sénégal`) est affichée publiquement, sans adresse de domicile exacte.
-- **Résilience** : vérification de disponibilité du SDK `emailjs` avant toute soumission.
-- **Performance** : chargement `defer` des scripts, `requestAnimationFrame` sur le scroll et pause automatique de l'animation Canvas hors écran ou onglet masqué.
+- **Content Security Policy (CSP)** stricte (`default-src 'self'`, `script-src 'self' https://cdn.jsdelivr.net`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`).
+- **Subresource Integrity (SRI)** : hash SHA-384 (`integrity` + `crossorigin="anonymous"`) sur le SDK CDN EmailJS.
+- **Prévention XSS structurelle** : zéro `innerHTML` sur les modales et le terminal interactif (rendu exclusif via `document.createElement` / `textContent`), zéro `eval`/`document.write`.
+- **Anti-spam formulaire** : honeypot invisible, `maxlength`, cooldown `60 s` et validation d'email stricte.
+- **Reverse Tabnabbing & en-têtes** : `rel="noopener noreferrer"` sur tous les liens `target="_blank"`, `X-Content-Type-Options: nosniff` et `referrer: strict-origin-when-cross-origin`.
+- **Confidentialité (OPSEC)** : seule la ville (`Thiès, Sénégal`) est affichée publiquement.
+- **Accessibilité (a11y)** : skip link, `:focus-visible`, `prefers-reduced-motion`, modale avec focus trap & `aria-modal`, `aria-expanded` sur le menu mobile, `aria-live="polite"` et balise `<noscript>`.
+- **SEO** : favicon SVG inline, `<link rel="canonical">`, données structurées JSON-LD `Person`, Open Graph et Twitter Cards.
+- **CI/CD sécurisé** : workflow unique, actions épinglées par SHA, déploiement isolé (`_site/`).
 
-### Améliorations recommandées (voir [`portfolio_audit_report.md`](./portfolio_audit_report.md))
-- Ajouter une balise `<meta http-equiv="Content-Security-Policy">` stricte.
-- Ajouter l'attribut `integrity` (**SRI**) et `crossorigin="anonymous"` sur le script CDN EmailJS.
-- Renforcer l'accessibilité de la modale (`role="dialog"`, `aria-modal="true"`, focus trap), `:focus-visible` et `prefers-reduced-motion`.
-- Ajouter un favicon, une balise `<link rel="canonical">`, un schéma JSON-LD `Person`, ainsi qu'une image `preview.png` pour l'aperçu Open Graph / Twitter.
-- Épingler les GitHub Actions par SHA complet et activer Dependabot / CodeQL.
+### Action manuelle recommandée
+- Activer la **Domain Allowlist** (`bara-hub.github.io`) et un CAPTCHA dans le tableau de bord EmailJS, ainsi que Dependabot sur GitHub.
 
 ---
 
