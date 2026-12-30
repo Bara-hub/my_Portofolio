@@ -1368,10 +1368,21 @@ function initScrollAnimations() {
     ".skill-card, .project-item, .hero-content, .contact-wrapper > div, .section-title, #certifications .glass-panel, .project-card-padded",
   );
 
-  if (prefersReduced) {
+  if (prefersReduced || typeof IntersectionObserver === "undefined") {
     animatedElements.forEach((el) => el.classList.add("active"));
     return;
   }
+
+  const revealVisibleNow = () => {
+    const viewBottom = window.innerHeight + 120;
+    animatedElements.forEach((el) => {
+      if (el.classList.contains("active")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewBottom) {
+        el.classList.add("active");
+      }
+    });
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -1382,14 +1393,22 @@ function initScrollAnimations() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -20px 0px" },
+    { threshold: 0.01, rootMargin: "0px 0px 80px 0px" },
   );
 
   animatedElements.forEach((el, index) => {
     el.classList.add("reveal");
-    el.style.transitionDelay = `${(index % 4) * 0.12}s`;
+    el.style.transitionDelay = `${(index % 4) * 0.06}s`;
     observer.observe(el);
   });
+
+  // Filet de sécurité : révèle immédiatement tout élément déjà visible ou atteint via ancre
+  revealVisibleNow();
+  window.addEventListener("hashchange", () => {
+    window.setTimeout(revealVisibleNow, 120);
+  });
+  window.addEventListener("scroll", revealVisibleNow, { passive: true });
+  window.setTimeout(revealVisibleNow, 350);
 }
 
 // ==========================================================================
